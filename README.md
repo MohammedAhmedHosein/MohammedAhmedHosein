@@ -7,8 +7,7 @@
   <img alt="Mohammed Ahmed Hosein" src="https://raw.githubusercontent.com/MohammedAhmedHosein/MohammedAhmedHosein/main/light.svg">
 </picture>
 
-<!-- ===== FEATURED PROJECT ===== -->
-
+<!-- FEATURED MohammedAhmedHosein/claudeforge (shown only while the repository is public; content in featured/) -->
 <div align="center">
 
 <a href="https://github.com/MohammedAhmedHosein/claudeforge">
@@ -41,8 +40,7 @@ claude plugin install claudeforge --marketplace MohammedAhmedHosein/claudeforge
 # ⚡ or the full install, with the guided setup and the live dashboard
 curl -fsSL https://raw.githubusercontent.com/MohammedAhmedHosein/claudeforge/main/install/install.sh | sh
 ```
-
-<!-- ===== END FEATURED PROJECT ===== -->
+<!-- /FEATURED -->
 
 <!-- ===== GITHUB STATS ===== -->
 

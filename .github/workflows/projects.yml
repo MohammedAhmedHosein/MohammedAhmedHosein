@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "projects.json"
+      - "featured/**"
       - "logos/**"
       - ".github/scripts/generate_projects.py"
       - ".github/scripts/fetch_data.py"
@@ -30,10 +31,13 @@ jobs:
       - name: Generate projects.svg
         run: python3 .github/scripts/generate_projects.py merged.json .
 
+      - name: Show featured projects only while public
+        run: python3 .github/scripts/update_featured.py
+
       - name: Commit if changed
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add projects.svg projects-light.svg
+          git add projects.svg projects-light.svg README.md
           git diff --staged --quiet || git commit -m "Update projects panel [skip ci]"
           git push
