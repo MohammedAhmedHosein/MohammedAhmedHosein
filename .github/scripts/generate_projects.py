@@ -182,8 +182,21 @@ def card(p, x, y, idx):
       f'<tspan fill="{CYAN}">_<animate attributeName="opacity" values="1;0;1" dur="1.2s" '
       f'begin="{b+0.4:.2f}s" repeatCount="indefinite"/></tspan></text>')
 
-    # description, wrapped to 2 lines
-    for i, line in enumerate(wrap_text(p.get("description", ""), 52)):
+    # language legend geometry first: the description wraps to the room left of it
+    langs = p.get("languages") or {}
+    room_end = CARD_W - 16
+    if langs:
+        cx, cy, r = CARD_W - 58, CARD_H // 2 + 6, 27
+        segs, legend = donut_segments(langs, cx, cy, r, b + 0.3)
+        labels = [f"{lang} {frac*100:.0f}%" for lang, frac, _ in legend[:3]]
+        # monospace at 10px is about 6.1px a character; the longest label ends 12px before the
+        # ring's outer edge (radius plus half the 9px stroke)
+        text_x = cx - r - 5 - 12 - max(len(l) for l in labels) * 6.1
+        dot_x = text_x - 9
+        room_end = dot_x - 6
+
+    # description, wrapped to 2 lines in the room left of the legend (about 6.7px a character at 11px)
+    for i, line in enumerate(wrap_text(p.get("description", ""), int((room_end - 12 - 68) / 6.7))):
         a(f'<text x="68" y="{80 + i * 16}" font-size="11" fill="{MUTED}">{esc(line)}</text>')
 
     # tag pills
@@ -201,21 +214,16 @@ def card(p, x, y, idx):
       f'<tspan fill="{DIM}" dx="14">updated {rel_time(p.get("pushed_at"))}</tspan></text>')
 
     # language donut, animated draw-in — vertically centered in the card body
-    langs = p.get("languages") or {}
     if langs:
-        cx, cy, r = CARD_W - 58, CARD_H // 2 + 6, 27
-        segs, legend = donut_segments(langs, cx, cy, r, b + 0.3)
         a(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{RING_BG}" stroke-width="9"/>')
         a(segs)
         top = legend[0]
         a(f'<text x="{cx}" y="{cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="{TEXT}">{top[1]*100:.0f}%</text>')
-        # legend: fixed left column, dot then left-aligned text; ends well before the ring
-        dot_x = cx - r - 92
-        text_x = dot_x + 9
+        # legend: dot then left-aligned text, placed so the longest label clears the ring
         ly = cy - 22
-        for lang, frac, col in legend[:3]:
-            a(f'<circle cx="{dot_x}" cy="{ly}" r="3.5" fill="{col}"/>')
-            a(f'<text x="{text_x}" y="{ly+4}" font-size="10" fill="{MUTED}">{esc(lang)} {frac*100:.0f}%</text>')
+        for (lang, frac, col), label in zip(legend[:3], labels):
+            a(f'<circle cx="{dot_x:.0f}" cy="{ly}" r="3.5" fill="{col}"/>')
+            a(f'<text x="{text_x:.0f}" y="{ly+4}" font-size="10" fill="{MUTED}">{esc(label)}</text>')
             ly += 18
     a('</g>')
     a('</a>')
