@@ -1,0 +1,29 @@
+name: Generate Stats Panel
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/scripts/generate_stats.py", ".github/scripts/generate_projects.py"]
+  schedule:
+    - cron: "30 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  generate:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate stats.svg from public data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/generate_stats.py .
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.svg stats-light.svg
+          git diff --staged --quiet || git commit -m "Update stats panel [skip ci]"
+          git push
