@@ -35,6 +35,10 @@
 | 📉 **Measured savings** | Test and log output cut by 99% on its benchmark corpus with every error kept; start-up cost measured and published |
 
 ```sh
+# 🧩 as a Claude Code plugin
+claude plugin install claudeforge --marketplace MohammedAhmedHosein/claudeforge
+
+# ⚡ or the full install, with the guided setup and the live dashboard
 curl -fsSL https://raw.githubusercontent.com/MohammedAhmedHosein/claudeforge/main/install/install.sh | sh
 ```
 
