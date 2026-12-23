@@ -21,6 +21,7 @@
         ["Core.Frontend", "React, Next.js, Angular, React Native, Mantine"],
         ["Core.Backend", "Node.js, Bun + Hono, Spring Boot"],
         ["Core.Database", "PostgreSQL, MySQL, MongoDB, Supabase, Firebase"],
+        ["Core.AI", "RAG, AI integration, LangChain, LangGraph, LangSmith"],
         ["Core.Infra", "Vercel, Cloudflare, Docker, Microservices, MVC"]
       ]
     },
