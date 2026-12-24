@@ -1,7 +1,7 @@
 [
   {
-    "name": "ClaudeForge",
-    "repo": "MohammedAhmedHosein/claudeforge",
+    "name": "Steelgate",
+    "repo": "MohammedAhmedHosein/steelgate",
     "description": "Safety guard, quality gates and a reviewed skill library for Claude Code, in one command",
     "tags": [
       "Go",

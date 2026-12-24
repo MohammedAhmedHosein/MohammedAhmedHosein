@@ -7,18 +7,18 @@
   <img alt="Mohammed Ahmed Hosein" src="https://raw.githubusercontent.com/MohammedAhmedHosein/MohammedAhmedHosein/main/light.svg">
 </picture>
 
-<!-- FEATURED MohammedAhmedHosein/claudeforge (shown only while the repository is public; content in featured/) -->
+<!-- FEATURED MohammedAhmedHosein/steelgate (shown only while the repository is public; content in featured/) -->
 <div align="center">
 
-<a href="https://github.com/MohammedAhmedHosein/claudeforge">
-  <img src="https://img.shields.io/badge/FEATURED-ClaudeForge-22D3EE?style=for-the-badge&labelColor=0A101F" alt="Featured: ClaudeForge" />
+<a href="https://github.com/MohammedAhmedHosein/steelgate">
+  <img src="https://img.shields.io/badge/FEATURED-Steelgate-22D3EE?style=for-the-badge&labelColor=0A101F" alt="Featured: Steelgate" />
 </a>
 
-### 🛠️ [ClaudeForge](https://github.com/MohammedAhmedHosein/claudeforge): an engineering framework for Claude Code
+### 🛠️ [Steelgate](https://github.com/MohammedAhmedHosein/steelgate): an engineering framework for Claude Code
 
 **Safety guard, quality gates, least-privilege agents and a reviewed 3,800-skill library, installed with one command.**
 
-<a href="https://github.com/MohammedAhmedHosein/claudeforge/releases/latest"><img src="https://img.shields.io/github/v/release/MohammedAhmedHosein/claudeforge?style=flat-square&color=10B981&labelColor=0A101F&label=release" alt="Latest release" /></a>
+<a href="https://github.com/MohammedAhmedHosein/steelgate/releases/latest"><img src="https://img.shields.io/github/v/release/MohammedAhmedHosein/steelgate?style=flat-square&color=10B981&labelColor=0A101F&label=release" alt="Latest release" /></a>
 <img src="https://img.shields.io/badge/Go-single%20binary-22D3EE?style=flat-square&logo=go&logoColor=22D3EE&labelColor=0A101F" alt="Go" />
 <img src="https://img.shields.io/badge/Claude%20Code-native%20plugin-A78BFA?style=flat-square&labelColor=0A101F" alt="Claude Code plugin" />
 <img src="https://img.shields.io/badge/macOS%20%7C%20Linux%20%7C%20Windows-supported-94A3B8?style=flat-square&labelColor=0A101F" alt="Platforms" />
@@ -35,10 +35,10 @@
 
 ```sh
 # 🧩 as a Claude Code plugin
-claude plugin install claudeforge --marketplace MohammedAhmedHosein/claudeforge
+claude plugin install steelgate --marketplace MohammedAhmedHosein/steelgate
 
 # ⚡ or the full install, with the guided setup and the live dashboard
-curl -fsSL https://raw.githubusercontent.com/MohammedAhmedHosein/claudeforge/main/install/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/MohammedAhmedHosein/steelgate/main/install/install.sh | sh
 ```
 <!-- /FEATURED -->
 
